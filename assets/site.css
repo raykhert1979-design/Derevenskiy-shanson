@@ -1,0 +1,130 @@
+:root{
+  --wood:#4a2f1b; --wood-dark:#2d1c10; --cream:#f8ecd2; --cream2:#f3e2bf;
+  --gold:#d9a441; --red:#a8342a; --green:#5c6f3c; --ink:#2a1b10;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 20% 10%, #fdf6e3 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, #f6e7c6 0%, transparent 50%),
+    var(--cream);
+  line-height:1.65;
+}
+img{max-width:100%}
+a{color:var(--red); text-decoration:none; border-bottom:1px solid rgba(168,52,42,.3)}
+a:hover{border-bottom-color:var(--red)}
+.wrap{max-width:1060px; margin:0 auto; padding:0 18px}
+
+/* Шапка */
+header{
+  background: linear-gradient(160deg, var(--wood) 0%, var(--wood-dark) 100%);
+  color:var(--cream); padding:22px 0 18px; position:relative; overflow:hidden;
+}
+header::after{
+  content:""; position:absolute; inset:0;
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 9px);
+  pointer-events:none;
+}
+.brand{display:flex; gap:18px; align-items:center; flex-wrap:wrap; position:relative; z-index:1}
+.portrait{
+  width:96px; height:96px; border-radius:50%; object-fit:cover;
+  border:4px solid var(--gold); box-shadow:0 8px 22px rgba(0,0,0,.45); flex:none;
+}
+.brand h1{margin:0; font-size:clamp(22px,3.2vw,34px); line-height:1.1; letter-spacing:.4px}
+.brand .tagline{margin:4px 0 0; color:#e9d3a3; font-size:clamp(14px,1.8vw,17px); font-style:italic}
+.homelink{color:var(--cream); border:none}
+nav{position:relative; z-index:1; margin-top:16px; display:flex; gap:6px; flex-wrap:wrap}
+nav a{
+  color:#f4e3c0; border:1px solid rgba(217,164,65,.35); border-radius:999px;
+  padding:7px 14px; font-size:15px; background:rgba(217,164,65,.10);
+}
+nav a:hover{background:rgba(217,164,65,.24); border-color:var(--gold)}
+nav a.here{background:var(--gold); color:var(--wood-dark); border-color:var(--gold); font-weight:bold}
+
+/* Секции */
+section{padding:40px 0}
+section.tight{padding:26px 0}
+h2{font-size:clamp(22px,3vw,32px); margin:0 0 6px; color:var(--wood)}
+h3{color:var(--wood)}
+.lead{color:#6a5540; margin:0 0 22px; font-size:17px}
+.frame{
+  background:#fffaf0; border:2px solid var(--gold); border-radius:18px;
+  box-shadow:0 10px 30px rgba(74,47,27,.10); padding:24px;
+}
+.muted{color:#7c6650; font-size:14px}
+
+/* Кнопки */
+.btn{
+  display:inline-block; padding:14px 24px; border-radius:12px; font-weight:bold;
+  border:none; border-bottom:none; cursor:pointer; font-size:17px; font-family:inherit;
+}
+.btn-app{background:linear-gradient(180deg,#f0b53c,#d1912a); color:#2d1c10; box-shadow:0 6px 0 #8d5c15}
+.btn-app:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent; border:2px solid var(--gold); color:var(--gold)}
+
+/* Приложение */
+.app{display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center; background:linear-gradient(140deg,#fff8e8,#f7e6c2)}
+.phone{
+  justify-self:center; width:190px; height:340px; border-radius:26px;
+  background:#fdfbf5; border:9px solid #2d1c10; box-shadow:0 16px 40px rgba(0,0,0,.25);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  color:var(--wood); text-align:center; padding:12px;
+}
+.phone .note{font-size:44px}
+.phone small{color:#7c6650}
+
+/* Каналы */
+.channels{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px}
+.chan{
+  display:block; background:#fffaf0; border:2px solid #e7d3ad; border-radius:14px;
+  padding:16px 18px; color:var(--ink); transition:.15s; border-bottom-width:4px;
+}
+.chan:hover{transform:translateY(-2px); border-color:var(--gold)}
+.chan b{display:block; font-size:17px; color:var(--wood)}
+.chan span{font-size:14px; color:#7c6650}
+
+/* Карточки */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px}
+.card{
+  background:#fffaf0; border:2px solid #e7d3ad; border-radius:16px; overflow:hidden;
+  display:flex; flex-direction:column;
+}
+.card img{width:100%; height:170px; object-fit:cover; display:block}
+.card .body{padding:14px 16px 18px}
+.card h3{margin:0 0 6px; font-size:18px; color:var(--wood)}
+.card h3 a{color:var(--wood); border:none}
+.card p{margin:0; font-size:15px; color:#5d4a38}
+.tag{display:inline-block; font-size:12px; letter-spacing:.4px; text-transform:uppercase; color:#8d6b3a; margin-bottom:6px}
+
+/* Статья */
+.crumbs{font-size:14px; color:#8d7a63; padding-top:18px}
+.crumbs a{color:#8d7a63}
+.article{background:#fffaf0; border:2px solid #e7d3ad; border-radius:18px; padding:26px}
+.article h1{color:var(--wood); font-size:clamp(24px,3.6vw,38px); margin:0 0 8px; line-height:1.15}
+.recipe-meta{display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:#7c6650; margin:0 0 18px}
+.article img.hero{width:100%; border-radius:14px; margin:8px 0 20px; display:block}
+.article ul, .article ol{padding-left:22px}
+.article li{margin:6px 0}
+.steps li{margin:10px 0}
+.note{background:#fdf3dd; border-left:5px solid var(--gold); padding:12px 16px; border-radius:10px; margin:18px 0}
+.quote{font-style:italic; font-size:clamp(17px,2.2vw,21px); color:var(--wood); border-left:6px solid var(--gold); padding:14px 0 14px 20px; margin:0}
+.badge{display:inline-block; background:rgba(217,164,65,.18); border:1px solid rgba(217,164,65,.55); color:#7a5a20; padding:4px 11px; border-radius:999px; font-size:13px; margin:0 6px 6px 0}
+
+/* Подвал */
+footer{background:var(--wood-dark); color:#e7d3a3; padding:34px 0; margin-top:20px}
+footer a{color:var(--gold); border-bottom-color:rgba(217,164,65,.4)}
+.foot-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px}
+footer h4{margin:0 0 8px; color:#f4e3c0; font-size:16px}
+footer p, footer li{font-size:14px; color:#d9c8a6}
+footer ul{list-style:none; padding:0; margin:0}
+footer li{margin:4px 0}
+.copy{border-top:1px solid rgba(217,164,65,.25); margin-top:22px; padding-top:14px; font-size:13px}
+
+@media (max-width:720px){
+  .app{grid-template-columns:1fr}
+  .phone{display:none}
+  .portrait{width:72px; height:72px}
+}
