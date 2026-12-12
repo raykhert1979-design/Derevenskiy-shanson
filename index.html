@@ -144,6 +144,60 @@
   </div>
 </section>
 
+
+<section class="wrap" id="sekret">
+  <div class="frame app" style="background:linear-gradient(140deg,#fdf3e0,#f6e2c4)">
+    <div>
+      <h2>Секретная книжка прабабушки</h2>
+      <p class="lead" style="margin-bottom:10px">Настойки, наливки и медовуха — по старым записям, с мерой и уважением.</p>
+      <p>Клюквенная и калиновая, вишнёвая и хреновуха, медовуха с имбирём — рецепты, что бабка моя держала в тетрадке под скатертью. Пропорции, сроки, хитрости — всё выложила, ничего не утаила.</p>
+      <p><span class="badge">Для взрослых, 18+</span> <span class="badge">70 рецептов</span></p>
+      <a class="btn btn-app" href="/nastoyki/">Открыть книжку</a>
+    </div>
+    <div class="phone">
+      <div class="note">🍒</div>
+      <b>Книжка прабабушки</b>
+      <small>настойки и наливки<br>по старым записям</small>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="more">
+  <h2>Ещё в сундуке</h2>
+  <p class="lead">Что ещё у меня припасено для вас.</p>
+  <div class="channels">
+    <a class="chan" href="/sonnik/"><b>Сонник</b><span>31 глава — толкование снов по буквам</span></a>
+    <a class="chan" href="/rasskazy/"><b>Рассказы</b><span>73 деревенские истории</span></a>
+    <a class="chan" href="/bajki/"><b>Байки</b><span>124 байки — про деда, баню и соседей</span></a>
+    <a class="chan" href="/novosti/"><b>Новости</b><span>72 выпуска — погода, урожай, цены</span></a>
+    <a class="chan" href="/vestochka/"><b>Весточки</b><span>70 писем из деревни</span></a>
+    <a class="chan" href="/nastoyki/"><b>Настойки 18+</b><span>Секретная книжка прабабушки</span></a>
+  </div>
+</section>
+
+<section class="wrap" id="random">
+  <h2>Из сундука — наугад</h2>
+  <p class="lead">Каждый заход — новое. Что попадётся, то и почитаете.</p>
+  <div class="cards" id="random-cards"></div>
+</section>
+
+<script>
+fetch('/random.json').then(r => r.json()).then(all => {
+  const box = document.getElementById('random-cards');
+  if (!box || !all.length) return;
+  const pick = [];
+  const copy = all.slice();
+  for (let i = 0; i < 3 && copy.length; i++) {
+    pick.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+  }
+  box.innerHTML = pick.map(it =>
+    '<article class="card"><div class="body"><span class="tag">' + it.section +
+    '</span><h3><a href="' + it.url + '">' + it.title +
+    '</a></h3><p>' + (it.desc || '') + '</p></div></article>'
+  ).join('');
+}).catch(() => {});
+</script>
+
 <footer>
   <div class="wrap foot-grid">
     <div>
@@ -171,7 +225,7 @@
       </ul>
     </div>
   </div>
-  <div class="wrap copy">© В гостях у Митрофановны. Все песни и тексты — свои, деревенские. Материалы 18+ — только для взрослых.</div>
+  <div class="wrap copy">© В гостях у Митрофановны. Все песни и тексты — свои, деревенские.</div>
 </footer>
 
 </body>
