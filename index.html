@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>В гостях у Митрофановны — песни, рецепты и байки из деревни</title>
+<meta name="description" content="Бабушка Митрофановна: деревенские песни и гармонь, рецепты из печки, рассказы и байки. Радио «Деревенский шансон» — 500+ станций без рекламы. Рутуб, ВК, Одноклассники, Дзен.">
+<meta property="og:title" content="В гостях у Митрофановны">
+<meta property="og:description" content="Песни, рецепты и байки из деревни. Радио «Деревенский шансон» без рекламы.">
+<meta property="og:image" content="img/babushka.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪗</text></svg>">
+<style>
+  :root{
+    --wood:#4a2f1b; --wood-dark:#2d1c10; --cream:#f8ecd2; --cream2:#f3e2bf;
+    --gold:#d9a441; --red:#a8342a; --green:#5c6f3c; --ink:#2a1b10;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(circle at 20% 10%, #fdf6e3 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, #f6e7c6 0%, transparent 50%),
+      var(--cream);
+    line-height:1.65;
+  }
+  a{color:var(--red); text-decoration:none; border-bottom:1px solid rgba(168,52,42,.3)}
+  a:hover{border-bottom-color:var(--red)}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 18px}
+  /* Шапка */
+  header{
+    background: linear-gradient(160deg, var(--wood) 0%, var(--wood-dark) 100%);
+    color:var(--cream); padding:26px 0 34px; position:relative; overflow:hidden;
+  }
+  header::after{
+    content:""; position:absolute; inset:0;
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 9px);
+    pointer-events:none;
+  }
+  .top{display:flex; gap:26px; align-items:center; flex-wrap:wrap}
+  .portrait{
+    width:168px; height:168px; border-radius:50%; object-fit:cover;
+    border:5px solid var(--gold); box-shadow:0 8px 26px rgba(0,0,0,.45); flex:none;
+  }
+  h1{margin:0 0 6px; font-size:clamp(26px,4.2vw,44px); line-height:1.1; letter-spacing:.5px}
+  .tagline{margin:0; color:#e9d3a3; font-size:clamp(15px,2vw,19px); font-style:italic}
+  .badges{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap}
+  .badge{
+    background:rgba(217,164,65,.18); border:1px solid rgba(217,164,65,.55);
+    color:#f4e3c0; padding:5px 12px; border-radius:999px; font-size:13px;
+  }
+  /* Кнопки */
+  .btn{
+    display:inline-block; padding:14px 24px; border-radius:12px; font-weight:bold;
+    border:none; border-bottom:none; cursor:pointer; font-size:17px; font-family:inherit;
+  }
+  .btn-app{background:linear-gradient(180deg,#f0b53c,#d1912a); color:#2d1c10; box-shadow:0 6px 0 #8d5c15}
+  .btn-app:hover{filter:brightness(1.06)}
+  .btn-ghost{background:transparent; border:2px solid var(--gold); color:var(--gold)}
+  /* Секции */
+  section{padding:46px 0}
+  h2{font-size:clamp(22px,3vw,32px); margin:0 0 6px; color:var(--wood)}
+  .lead{color:#6a5540; margin:0 0 22px; font-size:17px}
+  .frame{
+    background:#fffaf0; border:2px solid var(--gold); border-radius:18px;
+    box-shadow:0 10px 30px rgba(74,47,27,.10); padding:24px;
+  }
+  /* Приложение */
+  .app{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center;
+    background:linear-gradient(140deg,#fff8e8,#f7e6c2);
+  }
+  .app h2{margin-top:0}
+  .app ul{margin:10px 0 18px; padding-left:20px}
+  .app li{margin:6px 0}
+  .phone{
+    justify-self:center; width:190px; height:340px; border-radius:26px;
+    background:#fdfbf5; border:9px solid #2d1c10; box-shadow:0 16px 40px rgba(0,0,0,.25);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    color:var(--wood); text-align:center; padding:12px;
+  }
+  .phone .note{font-size:44px}
+  .phone small{color:#7c6650}
+  /* Каналы */
+  .channels{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px}
+  .chan{
+    display:block; background:#fffaf0; border:2px solid #e7d3ad; border-radius:14px;
+    padding:16px 18px; color:var(--ink); transition:.15s; border-bottom-width:4px;
+  }
+  .chan:hover{transform:translateY(-2px); border-color:var(--gold)}
+  .chan b{display:block; font-size:17px; color:var(--wood)}
+  .chan span{font-size:14px; color:#7c6650}
+  /* Карточки */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px}
+  .card{
+    background:#fffaf0; border:2px solid #e7d3ad; border-radius:16px; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .card img{width:100%; height:170px; object-fit:cover; display:block}
+  .card .body{padding:14px 16px 18px}
+  .card h3{margin:0 0 6px; font-size:18px; color:var(--wood)}
+  .card p{margin:0; font-size:15px; color:#5d4a38}
+  .tag{display:inline-block; font-size:12px; letter-spacing:.4px; text-transform:uppercase; color:#8d6b3a; margin-bottom:6px}
+  /* Цитата */
+  .quote{
+    font-style:italic; font-size:clamp(17px,2.2vw,21px); color:var(--wood);
+    border-left:6px solid var(--gold); padding:14px 0 14px 20px; margin:0;
+  }
+  /* Подвал */
+  footer{background:var(--wood-dark); color:#e7d3a3; padding:34px 0; margin-top:20px}
+  footer a{color:var(--gold); border-bottom-color:rgba(217,164,65,.4)}
+  .foot-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px}
+  footer h4{margin:0 0 8px; color:#f4e3c0; font-size:16px}
+  footer p, footer li{font-size:14px; color:#d9c8a6}
+  footer ul{list-style:none; padding:0; margin:0}
+  footer li{margin:4px 0}
+  .copy{border-top:1px solid rgba(217,164,65,.25); margin-top:22px; padding-top:14px; font-size:13px}
+  @media (max-width:720px){
+    .app{grid-template-columns:1fr}
+    .phone{display:none}
+    .portrait{width:120px; height:120px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <img class="portrait" src="img/babushka.jpg" alt="Бабушка Митрофановна">
+    <div>
+      <h1>В гостях у Митрофановны</h1>
+      <p class="tagline">Песни, гармонь, рецепты из печки и байки из деревни</p>
+      <div class="badges">
+        <span class="badge">🪗 Русская гармонь</span>
+        <span class="badge">🥘 Рецепты по-дедовски</span>
+        <span class="badge">📖 Рассказы и байки</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="app">
+  <div class="frame app">
+    <div>
+      <h2>Радио бабушки — в кармане</h2>
+      <p class="lead" style="margin-bottom:10px">Приложение <b>«Деревенский шансон»</b> — то же, что звучит у меня с печки.</p>
+      <ul>
+        <li>500+ станций: шансон, народные песни, частушки</li>
+        <li>Сказки для внуков — на ночь</li>
+        <li>Без рекламы и без подписок</li>
+        <li>Играет и при выключенном экране</li>
+      </ul>
+      <a class="btn btn-app" href="https://www.rustore.ru/catalog/app/com.example.dsradio">Скачать в RuStore</a>
+      <p style="font-size:14px;color:#7c6650;margin:12px 0 0">Приложение бесплатное. Ставится за минуту, работает без интернета на загруженных станциях.</p>
+    </div>
+    <div class="phone">
+      <div class="note">🪗</div>
+      <b>Деревенский шансон</b>
+      <small>500+ станций<br>без рекламы</small>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="channels">
+  <h2>Где меня слушают и читают</h2>
+  <p class="lead">Заходите, где вам удобнее — везде я одна, Митрофановна.</p>
+  <div class="channels">
+    <a class="chan" href="https://rutube.ru/channel/23535141">
+      <b>Рутуб</b><span>Песни, концерты, гармонь — главный канал</span>
+    </a>
+    <a class="chan" href="https://vk.com/mitrofanovna">
+      <b>ВКонтакте</b><span>Видео, клипы, истории и живое общение</span>
+    </a>
+    <a class="chan" href="https://ok.ru/group/70000059386824">
+      <b>Одноклассники</b><span>«Деревенский шансон» — для души</span>
+    </a>
+    <a class="chan" href="https://dzen.ru/mitrofanovna.com">
+      <b>Дзен</b><span>Рецепты, рассказы, новости и байки</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap" id="recipes">
+  <h2>Что нынче на столе</h2>
+  <p class="lead">Готовлю по-старому: в чугунке, в печи, с маслом и без спешки.</p>
+  <div class="cards">
+    <article class="card">
+      <img src="img/zavtrak.jpg" alt="Пшённая каша с тыквой" loading="lazy">
+      <div class="body">
+        <span class="tag">Завтрак</span>
+        <h3>Пшённая каша с тыквой</h3>
+        <p>Пшено промыть до прозрачной воды, томить с тыквой и изюмом, укутать на полчаса — и ложка стоит.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/obed.jpg" alt="Щи из квашеной капусты с грибами" loading="lazy">
+      <div class="body">
+        <span class="tag">Обед</span>
+        <h3>Щи с грибами</h3>
+        <p>Грибную воду не выливать — на ней и варятся щи. Капусту не промывать: в ней вся кислинка.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/uzhin.jpg" alt="Картофельная запеканка с фаршем" loading="lazy">
+      <div class="body">
+        <span class="tag">Ужин</span>
+        <h3>Запеканка с фаршем</h3>
+        <p>Пюре толочь, а не блендерить. Дать постоять 15 минут — иначе развалится на тарелке.</p>
+      </div>
+    </article>
+  </div>
+  <p style="margin-top:18px"><a href="https://dzen.ru/mitrofanovna.com">Все рецепты — в моём Дзене →</a></p>
+</section>
+
+<section class="wrap" id="stories">
+  <h2>Байки да рассказы</h2>
+  <p class="lead">Пишу каждый день: то про валенки, то про гармонь дедову, то про соседей.</p>
+  <div class="frame">
+    <blockquote class="quote">
+      «Валенки — это не обувь даже, это память наша, деревенская. Носите их, и вспоминайте того, кто валял. Хорошая это память, тёплая».
+    </blockquote>
+    <p style="margin:14px 0 0">Каждый день в Дзене выходит «день Митрофановны»: завтрак, обед, ужин, рассказ и новости. А ещё — байки-анекдоты каждый час: про деда и баню, про сватовство, про соседей.</p>
+    <p style="margin:8px 0 0"><a href="https://dzen.ru/mitrofanovna.com">Читать в Дзене →</a></p>
+  </div>
+</section>
+
+<section class="wrap" id="kniga">
+  <div class="frame app" style="background:linear-gradient(140deg,#fdf6e6,#f4e3c2)">
+    <div>
+      <h2>Секретная книжка прабабушки</h2>
+      <p class="lead" style="margin-bottom:10px">Настойки, наливки и медовуха — по старым записям, с мерой и уважением.</p>
+      <p>Клюквенная, калиновая, вишнёвая, хреновуха, медовуха с имбирём. Пью по маленькой рюмочке, за столом, в хорошей компании — и вам того советую.</p>
+      <p style="margin-top:12px"><a href="https://dzen.ru/mitrofanovna.com">Открыть записи в Дзене →</a></p>
+    </div>
+    <div><img src="img/kniga.jpg" alt="Книжка прабабушки" style="width:100%;border-radius:14px;border:3px solid var(--gold)" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="wrap" id="about">
+  <h2>Кто я такая</h2>
+  <div class="frame">
+    <p style="margin-top:0">Живу в деревне, топлю печку, держу кота Ваську, пою под гармонь и готовлю так, как учила бабка. В интернете меня зовут просто — Митрофановна.</p>
+    <p>Песни наши — не студийные, живые: слышно, как дышат, как скрипит половица, как кто-то в зале подпевает. Может, за это и любят.</p>
+    <p style="margin-bottom:0">Хотите — подпевайте. Хотите — просто слушайте. Места у меня всем хватит.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h4>В гостях у Митрофановны</h4>
+      <p>Песни, рецепты и байки из деревни. Без политики, без спешки, по-человечески.</p>
+    </div>
+    <div>
+      <h4>Каналы</h4>
+      <ul>
+        <li><a href="https://rutube.ru/channel/23535141">Рутуб</a></li>
+        <li><a href="https://vk.com/mitrofanovna">ВКонтакте</a></li>
+        <li><a href="https://ok.ru/group/70000059386824">Одноклассники</a></li>
+        <li><a href="https://dzen.ru/mitrofanovna.com">Дзен</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Приложение</h4>
+      <ul>
+        <li><a href="https://www.rustore.ru/catalog/app/com.example.dsradio">Деревенский шансон — RuStore</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copy">© В гостях у Митрофановны. Все песни и тексты — свои, деревенские.</div>
+</footer>
+
+</body>
+</html>
